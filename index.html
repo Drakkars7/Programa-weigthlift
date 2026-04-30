@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>WL Tracker — Plan de Halterofilia</title>
+  <meta name="description" content="Aplicación de seguimiento de entrenamiento de halterofilia personalizado">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header id="app-header">
+      <div class="header-content">
+        <div class="header-left">
+          <button id="back-btn" class="icon-btn hidden" aria-label="Volver">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <h1 id="page-title">WL Tracker</h1>
+        </div>
+        <div class="header-right">
+          <span id="phase-badge" class="phase-badge phase-1">Fase 1</span>
+          <button id="timer-btn" class="icon-btn" aria-label="Temporizador">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M12 5V3M9 3h6"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="dashboard-hero">
+          <div class="greeting-card glass-card">
+            <div class="greeting-text">
+              <span class="greeting-emoji">🏋️</span>
+              <h2 id="greeting-msg">¡Vamos a entrenar!</h2>
+              <p id="greeting-date" class="text-muted"></p>
+            </div>
+            <div class="phase-progress">
+              <div class="phase-progress-bar"><div id="phase-progress-fill" class="phase-progress-fill"></div></div>
+              <p id="phase-progress-label" class="text-sm text-muted">Semana 1 de 4 — Readaptación</p>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card glass-card"><span class="stat-value" id="stat-week">1</span><span class="stat-label">Semana</span></div>
+            <div class="stat-card glass-card"><span class="stat-value" id="stat-day">1</span><span class="stat-label">Día</span></div>
+            <div class="stat-card glass-card"><span class="stat-value" id="stat-sessions">0</span><span class="stat-label">Sesiones</span></div>
+            <div class="stat-card glass-card"><span class="stat-value" id="stat-tonnage">0</span><span class="stat-label">Ton (kg)</span></div>
+          </div>
+          <h3 class="section-title">Sesión de Hoy</h3>
+          <div id="today-preview" class="today-preview glass-card" role="button" tabindex="0"></div>
+          <h3 class="section-title">PRs Actuales</h3>
+          <div id="pr-cards" class="pr-grid"></div>
+        </div>
+      </section>
+
+      <!-- WEEK VIEW -->
+      <section id="view-week" class="view">
+        <div class="week-nav">
+          <button id="prev-week" class="week-nav-btn" aria-label="Semana anterior">‹</button>
+          <div class="week-nav-label">
+            <span id="week-label" class="week-label">Semana 1</span>
+            <span id="week-phase" class="text-sm text-muted">Readaptación</span>
+          </div>
+          <button id="next-week" class="week-nav-btn" aria-label="Siguiente semana">›</button>
+        </div>
+        <div id="week-days" class="week-days"></div>
+      </section>
+
+      <!-- SESSION VIEW -->
+      <section id="view-session" class="view">
+        <div id="session-header" class="session-header glass-card"></div>
+        <div id="session-blocks"></div>
+        <div class="session-actions">
+          <button id="btn-feedback" class="btn btn-primary btn-block">📝 Retroalimentación</button>
+          <button id="btn-complete" class="btn btn-success btn-block">✅ Completar Sesión</button>
+        </div>
+      </section>
+
+      <!-- PROGRESS VIEW -->
+      <section id="view-progress" class="view">
+        <h3 class="section-title">Progreso de Marcas</h3>
+        <div class="chart-selector">
+          <select id="chart-exercise" class="select-input">
+            <option value="snatch">Snatch</option>
+            <option value="cleanAndJerk">Clean & Jerk</option>
+            <option value="backSquat">Back Squat</option>
+            <option value="frontSquat">Front Squat</option>
+            <option value="clean">Clean</option>
+            <option value="jerk">Jerk</option>
+          </select>
+        </div>
+        <div class="chart-container glass-card"><canvas id="progress-chart"></canvas></div>
+        <h3 class="section-title">Historial de Sesiones</h3>
+        <div id="session-history" class="session-history"></div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view">
+        <div class="settings-group glass-card">
+          <h3>Perfil del Atleta</h3>
+          <div class="profile-info">
+            <div class="profile-row"><span>Nombre</span><span>Iván</span></div>
+            <div class="profile-row"><span>Peso</span><span>70 kg</span></div>
+            <div class="profile-row"><span>Estatura</span><span>170 cm</span></div>
+            <div class="profile-row"><span>Edad</span><span>32 años</span></div>
+          </div>
+        </div>
+        <div class="settings-group glass-card">
+          <h3>Marcas de Referencia (PRs)</h3>
+          <div id="pr-editor"></div>
+        </div>
+        <div class="settings-group glass-card">
+          <h3>Datos</h3>
+          <button id="btn-export" class="btn btn-secondary btn-block">📤 Exportar datos (JSON)</button>
+          <button id="btn-reset" class="btn btn-danger btn-block">🗑️ Reiniciar todo</button>
+        </div>
+        <p class="text-center text-muted text-sm" style="margin-top:1rem">WL Tracker v1.0 — Hecho con 💪</p>
+      </section>
+    </main>
+
+    <!-- TIMER MODAL -->
+    <div id="timer-modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content glass-card">
+        <h3>⏱️ Temporizador de Descanso</h3>
+        <div id="timer-display" class="timer-display">2:00</div>
+        <div class="timer-presets">
+          <button class="timer-preset-btn" data-seconds="60">1:00</button>
+          <button class="timer-preset-btn active" data-seconds="120">2:00</button>
+          <button class="timer-preset-btn" data-seconds="180">3:00</button>
+          <button class="timer-preset-btn" data-seconds="300">5:00</button>
+        </div>
+        <div class="timer-actions">
+          <button id="timer-start" class="btn btn-primary">Iniciar</button>
+          <button id="timer-reset" class="btn btn-secondary">Reset</button>
+        </div>
+        <button id="timer-close" class="modal-close-btn">✕</button>
+      </div>
+    </div>
+
+    <!-- FEEDBACK MODAL -->
+    <div id="feedback-modal" class="modal hidden">
+      <div class="modal-overlay"></div>
+      <div class="modal-content glass-card feedback-modal-content">
+        <h3>📝 Retroalimentación</h3>
+        <div id="feedback-form" class="feedback-form"></div>
+        <div class="feedback-actions">
+          <button id="feedback-save" class="btn btn-primary">Guardar</button>
+          <button id="feedback-cancel" class="btn btn-secondary">Cancelar</button>
+        </div>
+        <button id="feedback-close" class="modal-close-btn">✕</button>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav id="bottom-nav">
+      <button class="nav-btn active" data-view="dashboard">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-btn" data-view="week">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Semana</span>
+      </button>
+      <button class="nav-btn" data-view="progress">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span>Progreso</span>
+      </button>
+      <button class="nav-btn" data-view="settings">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Config</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/program.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
