@@ -1,0 +1,17 @@
+{
+  "name": "WL Tracker Iván",
+  "short_name": "WL Tracker",
+  "description": "Plan de entrenamiento de Halterofilia personalizado",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#f59e0b",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2548/2548530.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
